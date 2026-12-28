@@ -16,6 +16,7 @@ import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -74,7 +75,7 @@ public class MainActivity extends Activity {
         });
 
         TextView header = new TextView(this);
-        header.setText("Auto Claim  v2.6");
+        header.setText("Auto Claim  v2.7");
         header.setTextColor(Color.WHITE);
         header.setTextSize(20);
         header.setTypeface(Typeface.DEFAULT_BOLD);
@@ -497,6 +498,39 @@ public class MainActivity extends Activity {
         pinBtn.setLayoutParams(pinLp);
         swCard.addView(pinBtn);
         content.addView(swCard);
+
+        // Play Protect & Android Permissions helper card
+        LinearLayout ppCard = card(Color.rgb(28, 31, 40));
+        TextView ppTitle = new TextView(this);
+        ppTitle.setText("🛡️ Play Protect va Android ruxsatlari");
+        ppTitle.setTextColor(Color.WHITE);
+        ppTitle.setTextSize(15);
+        ppTitle.setTypeface(Typeface.DEFAULT_BOLD);
+        ppCard.addView(ppTitle);
+
+        TextView ppDesc = new TextView(this);
+        ppDesc.setText("Ilovada INTERNET ruxsati olib tashlangan (ma'lumot telefondan chiqmaydi). "
+                + "Android 13+ da cheklangan sozlamalarga ruxsat berish va 3 oylik avtomatik "
+                + "ruxsat o'chishini oldini olish uchun ilova sozlamalarini oching.");
+        ppDesc.setTextColor(Color.rgb(175, 185, 200));
+        ppDesc.setTextSize(12);
+        ppDesc.setPadding(0, dp(4), 0, dp(8));
+        ppCard.addView(ppDesc);
+
+        Button appSettingsBtn = accentButton("⚙️ Ilova sozlamalarini ochish",
+                Color.rgb(46, 110, 220), v -> openAppSettings());
+        appSettingsBtn.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(42)));
+        ppCard.addView(appSettingsBtn);
+
+        Button ppGuideBtn = accentButton("📖 Play Protect va o'rnatish yo'riqnomasi",
+                Color.rgb(52, 73, 94), v -> showPlayProtectGuide());
+        LinearLayout.LayoutParams pgLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(42));
+        pgLp.topMargin = dp(6);
+        ppGuideBtn.setLayoutParams(pgLp);
+        ppCard.addView(ppGuideBtn);
+        content.addView(ppCard);
 
         // 7-item interactive Anti-Ban Checklist
         LinearLayout clCard = card(Color.rgb(28, 31, 40));
@@ -1021,6 +1055,29 @@ public class MainActivity extends Activity {
                     render();
                 })
                 .setNegativeButton("Bekor", null)
+                .show();
+    }
+
+    private void openAppSettings() {
+        Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.fromParts("package", getPackageName(), null));
+        startActivity(intent);
+    }
+
+    private void showPlayProtectGuide() {
+        String guide = "1. Imzolangan Release APK:\n"
+                + "GitHub Secrets orqali doimiy keystore bilan imzolangan Release APK "
+                + "(AutoClaim-release-apk) Debug APK'ga qaraganda Play Protect tomonidan ancha ishonchli qabul qilinadi.\n\n"
+                + "2. Kompyuterdan o'rnatish (adb):\n"
+                + "\"adb install app-release.apk\" bilan o'rnatilsa Android 13+ cheklangan sozlamalar bloki tushmaydi.\n\n"
+                + "3. \"Noma'lum ilova\" ogohlantirishi chiqsa:\n"
+                + "Ilova INTERNET ruxsatisiz va ochiq kodli — \"Batafsil → Baribir o'rnatish\" yoki \"Ilovani skanerlash\" ni tanlang.\n\n"
+                + "4. Ruxsatlar o'chib ketmasligi uchun:\n"
+                + "\"Ilova sozlamalarini ochish\" → \"Foydalanilmaganda ruxsatlarni olib tashlash\" ni o'chirib qo'ying.";
+        new AlertDialog.Builder(this)
+                .setTitle("Play Protect va O'rnatish")
+                .setMessage(guide)
+                .setPositiveButton("Tushunarli", null)
                 .show();
     }
 
