@@ -465,28 +465,28 @@ public class MainActivity extends Activity {
 
         swCard.addView(safetySwitch("Insoniy tasodifiylik (Jitter)",
                 "Koordinata (±10px) va kutish vaqtlarini randomizatsiya qilish",
-                prefs.humanJitter(), checked -> {
+                prefs.humanJitter(), (btn, checked) -> {
                     prefs.setHumanJitter(checked);
                     render();
                 }));
         swCard.addView(safetySwitch("Kuniga 1 marta cheklovi",
                 "Bugun mukofoti olingan o'yinni qayta ochmaslik",
-                prefs.oncePerDay(), checked -> {
+                prefs.oncePerDay(), (btn, checked) -> {
                     prefs.setOncePerDay(checked);
                     render();
                 }));
         swCard.addView(safetySwitch("Xarid / Gacha / Do'kon qalqoni",
                 "Shop, summon, pull, buy va narx tugmalarini qat'iy bloklash",
-                prefs.strictPurchaseShield(), checked -> {
+                prefs.strictPurchaseShield(), (btn, checked) -> {
                     prefs.setStrictPurchaseShield(checked);
                     render();
                 }));
         swCard.addView(safetySwitch("🔀 Tasodifiy navbat (Shuffle Queue)",
                 "O'yinlarni har kuni har xil ketma-ketlikda ochish",
-                prefs.shuffleQueue(), checked -> prefs.setShuffleQueue(checked)));
+                prefs.shuffleQueue(), (btn, checked) -> prefs.setShuffleQueue(checked)));
         swCard.addView(safetySwitch("📳 Sessiya tugaganda vibratsiya",
                 "Barcha o'yinlar tugaganda qisqa tebranish signali berish",
-                prefs.vibrateOnFinish(), checked -> prefs.setVibrateOnFinish(checked)));
+                prefs.vibrateOnFinish(), (btn, checked) -> prefs.setVibrateOnFinish(checked)));
 
         Button pinBtn = accentButton(
                 prefs.hasPin() ? "🔒 Ilova PIN kodi (Yoqilgan)" : "🔒 Ilova PIN kodi o'rnatish",
