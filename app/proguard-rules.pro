@@ -1,0 +1,4 @@
+-keep class uz.akmalbek.autoclaim.MainActivity { *; }
+-keep class uz.akmalbek.autoclaim.ClaimService { *; }
+-dontwarn com.google.mlkit.**
+-keep class com.google.mlkit.vision.text.** { *; }

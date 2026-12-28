@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'uz.akmalbek.autoclaim'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'uz.akmalbek.autoclaim'
+        minSdk 30          // Android 11+: AccessibilityService.takeScreenshot
+        targetSdk 35
+        versionCode 6
+        versionName '2.6'
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // On-device OCR (Latin script), model bundled in the APK
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
+    testImplementation 'junit:junit:4.13.2'
+}
