@@ -1,5 +1,6 @@
 package uz.akmalbek.autoclaim;
 
+import android.annotation.SuppressLint;
 import android.app.PendingIntent;
 import android.content.Intent;
 import android.os.Build;
@@ -50,6 +51,7 @@ public class ClaimTileService extends TileService {
         tile.updateTile();
     }
 
+    @SuppressLint("StartActivityAndCollapseDeprecated")
     @SuppressWarnings("deprecation")
     private void openApp() {
         Intent intent = new Intent(this, MainActivity.class)
